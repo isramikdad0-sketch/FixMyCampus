@@ -48,7 +48,10 @@
                 </div>
                 <div class="form-group" id="adminCodeGroup" style="display: none;">
                     <label for="adminCode">Admin Secret Code</label>
-                    <input type="password" id="adminCode" class="form-control" placeholder="Enter admin code">
+                    <input type="password" id="adminCode" class="form-control" autocomplete="off" placeholder="Enter admin code">
+                    <label style="display: flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; font-size: 0.85rem; font-weight: 400; color: var(--text-light); cursor: pointer;">
+                        <input type="checkbox" id="toggleAdminCode"> Show secret code
+                    </label>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
             </form>

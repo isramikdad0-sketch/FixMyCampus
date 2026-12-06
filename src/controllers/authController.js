@@ -7,7 +7,8 @@ const BCRYPT_ROUNDS = 10;
 
 function getAdminSecret() {
     if (process.env.ADMIN_SECRET) {
-        return process.env.ADMIN_SECRET;
+        const cleaned = process.env.ADMIN_SECRET.trim().replace(/^['"]|['"]$/g, '').trim();
+        return cleaned || null;
     }
     // In local development, preserve the existing default; in production require explicit env config
     if (process.env.VERCEL || process.env.NODE_ENV === 'production') {

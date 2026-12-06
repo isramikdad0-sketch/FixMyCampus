@@ -51,14 +51,22 @@ if (loginForm) {
 if (registerForm) {
     const roleSelect = document.getElementById('role');
     const adminCodeGroup = document.getElementById('adminCodeGroup');
+    const adminCodeInput = document.getElementById('adminCode');
+    const toggleAdminCode = document.getElementById('toggleAdminCode');
+
+    if (toggleAdminCode && adminCodeInput) {
+        toggleAdminCode.addEventListener('change', () => {
+            adminCodeInput.type = toggleAdminCode.checked ? 'text' : 'password';
+        });
+    }
 
     roleSelect.addEventListener('change', () => {
         if (roleSelect.value === 'admin') {
             adminCodeGroup.style.display = 'block';
-            document.getElementById('adminCode').required = true;
+            adminCodeInput.required = true;
         } else {
             adminCodeGroup.style.display = 'none';
-            document.getElementById('adminCode').required = false;
+            adminCodeInput.required = false;
         }
     });
 
